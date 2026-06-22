@@ -37,5 +37,4 @@ scripts/                служебные скрипты
 data/                   локальные данные для Node.js режима
 server.js               локальный Node.js сервер
 wrangler.toml           Cloudflare config
-CLOUDFLARE.md           инструкция деплоя
 ```
