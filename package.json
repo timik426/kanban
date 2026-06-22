@@ -1,0 +1,17 @@
+{
+  "name": "director-kanban",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "bot:setup": "node scripts/configure-telegram-bot.js",
+    "cf:dev": "wrangler pages dev public",
+    "cf:deploy": "wrangler pages deploy public",
+    "cf:d1:migrate:local": "wrangler d1 migrations apply director-kanban-db --local",
+    "cf:d1:migrate:remote": "wrangler d1 migrations apply director-kanban-db --remote"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

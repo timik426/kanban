@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Директорский канбан</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <section class="auth-screen" id="auth-screen">
+    <form class="auth-card" id="auth-form">
+      <h1>Директорский канбан</h1>
+      <p>Введите пароль, чтобы открыть доски.</p>
+      <input id="auth-password" type="password" placeholder="Пароль" autocomplete="current-password">
+      <button type="submit">Открыть</button>
+      <span class="auth-error" id="auth-error"></span>
+    </form>
+  </section>
+
+  <section class="board-screen hidden" id="board-screen">
+    <div class="board-card">
+      <div class="board-card-head">
+        <div>
+          <h1>Выберите доску</h1>
+          <p>Можно открыть существующую или создать чистую доску по шаблону.</p>
+        </div>
+        <button id="logout-btn" type="button">Выйти</button>
+      </div>
+      <div class="board-list" id="board-list"></div>
+      <form class="board-create" id="board-create-form">
+        <input id="board-name-input" maxlength="64" placeholder="Название новой доски">
+        <button type="submit">Создать</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="app">
+    <header class="top">
+      <div class="title-block">
+        <h1>Директорский канбан</h1>
+        <p>Шлюз фильтрации задач: заместитель разбирает поток, руководитель держит фокус, команда забирает делегированное.</p>
+      </div>
+      <div class="top-actions">
+        <div class="sync-status" id="sync-status">Подключение...</div>
+        <button class="ritual-btn" id="ritual-btn" type="button">Отметить фильтр</button>
+      </div>
+    </header>
+
+    <section class="controls" aria-label="Управление доской">
+      <div class="board-switcher">
+        <select id="board-select" aria-label="Доска"></select>
+        <div class="board-menu-wrap">
+          <button class="board-menu-btn" id="board-menu-btn" type="button" aria-label="Действия с доской">⋯</button>
+          <div class="board-menu hidden" id="board-menu">
+            <button id="choose-board-btn" type="button">Все доски</button>
+            <button id="add-row-btn" type="button">Добавить строку</button>
+            <button id="add-col-btn" type="button">Добавить столбец</button>
+            <button class="danger-menu" id="delete-board-btn" type="button">Удалить доску</button>
+          </div>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i class="swatch c-gray"></i>Текучка</span>
+        <span><i class="swatch c-violet"></i>Буксует</span>
+        <span><i class="swatch c-red"></i>Флагман</span>
+      </div>
+      <label class="search">
+        <span>Поиск</span>
+        <input id="search-input" type="search" placeholder="Название, исполнитель, приоритет">
+      </label>
+    </section>
+
+    <main class="board-shell">
+      <div class="board-scroll">
+        <div class="board" id="board"></div>
+      </div>
+    </main>
+
+    <section class="freezer">
+      <div class="freezer-head">
+        <strong>Холодильник</strong>
+        <span>Замороженные задачи без ресурса или срока</span>
+      </div>
+      <div class="freezer-body" id="freezer-body" data-row="freezer" data-col="frozen"></div>
+    </section>
+
+    <section class="composer" aria-label="Добавить стикер">
+      <div class="composer-title">Новый стикер</div>
+      <input type="text" id="new-title" placeholder="Название стикера">
+      <select id="new-priority" aria-label="Приоритет">
+        <option value="normal">Приоритет: обычный</option>
+        <option value="low">Приоритет: низкий</option>
+        <option value="high">Приоритет: высокий</option>
+        <option value="critical">Приоритет: критичный</option>
+      </select>
+      <div class="color-field">
+        <div class="color-pick" id="color-pick" aria-label="Цвет стикера"></div>
+        <input id="new-color" class="native-color" type="color" value="#eceee8" aria-label="Любой цвет">
+      </div>
+      <select id="new-row" aria-label="Строка">
+        <option value="deputy">Заместитель</option>
+        <option value="director">Руководитель</option>
+        <option value="team">Команда</option>
+      </select>
+      <select id="new-col" aria-label="Столбец">
+        <option value="inbox">Входящие</option>
+        <option value="analysis">Анализ</option>
+        <option value="progress">В работе</option>
+        <option value="done">Готово</option>
+      </select>
+      <button id="add-btn" type="button">Добавить</button>
+    </section>
+  </div>
+
+  <dialog class="editor" id="editor">
+    <form method="dialog" class="editor-panel sticker-editor-panel" id="editor-form">
+      <div class="editor-head">
+        <div>
+          <h2>Редактировать стикер</h2>
+          <p>Заголовок, список пунктов, цвет и служебные признаки карточки.</p>
+        </div>
+        <button class="icon-btn" value="cancel" type="button" id="editor-close" aria-label="Закрыть">x</button>
+      </div>
+      <div class="editor-section">
+        <label>
+          Название стикера
+          <textarea id="edit-text" rows="3" maxlength="240"></textarea>
+        </label>
+        <label>
+          Список внутри стикера
+          <textarea id="edit-items" rows="7" maxlength="1200" placeholder="Каждая строка - отдельный пункт"></textarea>
+        </label>
+      </div>
+      <div class="editor-grid">
+        <label>
+          Приоритет
+          <select id="edit-priority">
+            <option value="low">Низкий</option>
+            <option value="normal">Обычный</option>
+            <option value="high">Высокий</option>
+            <option value="critical">Критичный</option>
+          </select>
+        </label>
+        <label>
+          Исполнитель
+          <input id="edit-avatar" maxlength="40" placeholder="Игорь">
+        </label>
+        <label>
+          Цвет
+          <input id="edit-color" type="color" value="#eceee8">
+        </label>
+        <label>
+          Размер
+          <select id="edit-size">
+            <option value="s">Малый</option>
+            <option value="m">Обычный</option>
+            <option value="l">Крупный</option>
+          </select>
+        </label>
+      </div>
+      <label class="checkbox">
+        <input id="edit-subtask" type="checkbox">
+        Подзадача
+      </label>
+      <div class="editor-actions">
+        <button class="danger" id="delete-btn" type="button">Удалить</button>
+        <button id="save-btn" type="submit">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="editor" id="label-editor">
+    <form method="dialog" class="editor-panel" id="label-editor-form">
+      <div class="editor-head">
+        <h2 id="label-editor-title">Переименовать</h2>
+        <button class="icon-btn" value="cancel" type="button" id="label-editor-close" aria-label="Закрыть">x</button>
+      </div>
+      <label>
+        Название
+        <input id="label-name" maxlength="48">
+      </label>
+      <label id="label-tag-wrap">
+        Подпись
+        <input id="label-tag" maxlength="72">
+      </label>
+      <label>
+        Цвет
+        <input id="label-color" type="color" value="#ffffff">
+      </label>
+      <label>
+        Описание
+        <textarea id="label-desc" rows="3" maxlength="160"></textarea>
+      </label>
+      <div class="editor-actions right">
+        <button id="label-save-btn" type="submit">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="editor small-editor" id="limit-editor">
+    <form method="dialog" class="editor-panel" id="limit-editor-form">
+      <div class="editor-head">
+        <div>
+          <h2>Лимит ячейки</h2>
+          <p id="limit-editor-title">Без лимита</p>
+        </div>
+        <button class="icon-btn" value="cancel" type="button" id="limit-editor-close" aria-label="Закрыть">x</button>
+      </div>
+      <label>
+        Максимум задач
+        <input id="limit-value" type="number" min="1" max="99" placeholder="Без лимита">
+      </label>
+      <div class="editor-actions">
+        <button class="danger" id="limit-clear-btn" type="button">Убрать лимит</button>
+        <button id="limit-save-btn" type="submit">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

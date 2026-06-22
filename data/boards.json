@@ -1,0 +1,796 @@
+{
+  "boards": [
+    {
+      "id": "board_test",
+      "name": "Тестовая доска",
+      "createdAt": "2026-06-16T18:29:31.577Z",
+      "updatedAt": "2026-06-19T10:07:20.001Z",
+      "state": {
+        "ritualDone": false,
+        "rows": [
+          {
+            "id": "deputy",
+            "name": "Заместитель",
+            "tag": "Сортировка и рутина",
+            "desc": "Сюда падает хаос. Заместитель разбирает поток и отсекает мусор.",
+            "sub": "",
+            "color": "#f0effa"
+          },
+          {
+            "id": "director",
+            "name": "Руководитель",
+            "tag": "Стратегия и проекты",
+            "desc": "Личная зона фокуса. Только задачи, требующие контроля.",
+            "sub": "",
+            "color": "#fff5e5"
+          },
+          {
+            "id": "team",
+            "name": "Команда",
+            "tag": "Делегировано",
+            "desc": "Задачи, переданные остальной команде.",
+            "sub": "",
+            "color": "#eaf5ef"
+          }
+        ],
+        "cols": [
+          {
+            "id": "inbox",
+            "name": "Входящие",
+            "tag": "",
+            "desc": "",
+            "sub": "Общая корзина",
+            "color": "#ffffff"
+          },
+          {
+            "id": "analysis",
+            "name": "Анализ / Приоритет",
+            "tag": "",
+            "desc": "",
+            "sub": "Летучка с замом",
+            "color": "#ffffff"
+          },
+          {
+            "id": "progress",
+            "name": "В работе",
+            "tag": "",
+            "desc": "",
+            "sub": "Делается сейчас",
+            "color": "#ffffff"
+          },
+          {
+            "id": "done",
+            "name": "Готово",
+            "tag": "",
+            "desc": "",
+            "sub": "Архив",
+            "color": "#ffffff"
+          }
+        ],
+        "cellLimits": {
+          "director:progress": 4
+        },
+        "stickers": [
+          {
+            "id": "st_x1oki82a",
+            "text": "Звонок от поставщика - счет не пришел",
+            "color": "gray",
+            "priority": "low",
+            "row": "deputy",
+            "col": "analysis",
+            "size": "s",
+            "avatar": "",
+            "isSubtask": false,
+            "parentId": "",
+            "items": []
+          },
+          {
+            "id": "st_37hvpzvr",
+            "text": "Запрос от HR: график отпусков",
+            "color": "gray",
+            "priority": "low",
+            "row": "deputy",
+            "col": "inbox",
+            "size": "s",
+            "avatar": "",
+            "isSubtask": false,
+            "parentId": "",
+            "items": []
+          },
+          {
+            "id": "st_9jl5o6ao",
+            "text": "Проект \"Аврора\": не отвечает подрядчик 2 недели",
+            "color": "violet",
+            "priority": "high",
+            "row": "deputy",
+            "col": "analysis",
+            "size": "l",
+            "avatar": "",
+            "isSubtask": false,
+            "parentId": "",
+            "items": []
+          },
+          {
+            "id": "st_dfh306t9",
+            "text": "Согласовать макет рекламы",
+            "color": "#eceee8",
+            "priority": "normal",
+            "row": "director",
+            "col": "progress",
+            "size": "s",
+            "avatar": "Игорь",
+            "isSubtask": false,
+            "parentId": "",
+            "items": [
+              {
+                "id": "st_x8hpo4dg",
+                "text": "1",
+                "level": 0,
+                "isSubtask": false
+              },
+              {
+                "id": "st_48map9gp",
+                "text": "2",
+                "level": 2,
+                "isSubtask": true
+              },
+              {
+                "id": "st_ohfd7emp",
+                "text": "3",
+                "level": 0,
+                "isSubtask": false
+              },
+              {
+                "id": "st_3hq8j33w",
+                "text": "4",
+                "level": 0,
+                "isSubtask": false
+              },
+              {
+                "id": "st_3hq8j33w",
+                "text": "4",
+                "level": 0,
+                "isSubtask": false
+              },
+              {
+                "id": "st_3hq8j33w",
+                "text": "4",
+                "level": 0,
+                "isSubtask": false
+              }
+            ]
+          },
+          {
+            "id": "st_vshyqu1i",
+            "text": "Заявка на новый ноутбук",
+            "color": "gray",
+            "priority": "low",
+            "row": "deputy",
+            "col": "done",
+            "size": "s",
+            "avatar": "ПТ",
+            "isSubtask": false,
+            "parentId": "",
+            "items": []
+          },
+          {
+            "id": "st_vvuw4q05",
+            "text": "Ответить в чат поддержки",
+            "color": "gray",
+            "priority": "low",
+            "row": "director",
+            "col": "progress",
+            "size": "s",
+            "avatar": "",
+            "isSubtask": false,
+            "parentId": "",
+            "items": []
+          },
+          {
+            "id": "st_cu00zox5",
+            "text": "Проект \"Аврора\": разблокировать подрядчика",
+            "color": "#e9e1fb",
+            "priority": "high",
+            "row": "director",
+            "col": "done",
+            "size": "l",
+            "avatar": "",
+            "isSubtask": false,
+            "parentId": "",
+            "items": [
+              {
+                "id": "st_xamjj929",
+                "text": "1",
+                "level": 0,
+                "isSubtask": false
+              },
+              {
+                "id": "st_f1nm6t9p",
+                "text": "2",
+                "level": 1,
+                "isSubtask": true
+              },
+              {
+                "id": "st_5fm73dfd",
+                "text": "3",
+                "level": 2,
+                "isSubtask": true
+              }
+            ]
+          },
+          {
+            "id": "st_5n3isd14",
+            "text": "Запуск нового продукта - флагман недели",
+            "color": "#ffe4df",
+            "priority": "critical",
+            "row": "director",
+            "col": "progress",
+            "size": "l",
+            "avatar": "",
+            "isSubtask": false,
+            "parentId": "",
+            "items": []
+          },
+          {
+            "id": "st_xu6e5bnf",
+            "text": "Встреча с инвестором в четверг",
+            "color": "red",
+            "priority": "high",
+            "row": "director",
+            "col": "progress",
+            "size": "m",
+            "avatar": "",
+            "isSubtask": false,
+            "parentId": "",
+            "items": []
+          },
+          {
+            "id": "st_z3p9pf1n",
+            "text": "Обновить сайт - раздел \"о нас\"",
+            "color": "gray",
+            "priority": "normal",
+            "row": "team",
+            "col": "progress",
+            "size": "s",
+            "avatar": "ОС",
+            "isSubtask": false,
+            "parentId": "",
+            "items": []
+          },
+          {
+            "id": "st_6r5u3qgy",
+            "text": "Тестирование новой CRM",
+            "color": "#eceee8",
+            "priority": "normal",
+            "row": "team",
+            "col": "analysis",
+            "size": "s",
+            "avatar": "АН",
+            "isSubtask": false,
+            "parentId": "",
+            "items": [
+              {
+                "id": "st_3xpb41js",
+                "text": "лалала",
+                "level": 0,
+                "isSubtask": false
+              },
+              {
+                "id": "st_f5gngkyo",
+                "text": "лаяла",
+                "level": 0,
+                "isSubtask": false
+              },
+              {
+                "id": "st_mcujvkkf",
+                "text": "лалла",
+                "level": 0,
+                "isSubtask": false
+              }
+            ]
+          },
+          {
+            "id": "st_dds55bnp",
+            "text": "лапала",
+            "color": "violet",
+            "priority": "high",
+            "row": "deputy",
+            "col": "done",
+            "size": "l",
+            "avatar": "",
+            "isSubtask": false,
+            "parentId": "",
+            "items": []
+          },
+          {
+            "id": "st_2kmr4kt7",
+            "text": "СРОЧНАЯ РАБОТА",
+            "color": "#b51a00",
+            "priority": "normal",
+            "row": "team",
+            "col": "inbox",
+            "size": "m",
+            "avatar": "ИГО",
+            "isSubtask": false,
+            "parentId": "",
+            "items": [
+              {
+                "id": "st_m9fdk0qq",
+                "text": "СРОЧНАЯ РАБОТА",
+                "level": 0,
+                "isSubtask": false
+              }
+            ]
+          }
+        ],
+        "frozen": [
+          {
+            "id": "st_m2dq0tpn",
+            "text": "Подготовить отчет по продажам",
+            "color": "gray",
+            "priority": "normal",
+            "row": "freezer",
+            "col": "frozen",
+            "size": "s",
+            "avatar": "МК",
+            "isSubtask": false,
+            "parentId": "",
+            "items": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "board_gbwrxe8p",
+      "name": "board2",
+      "createdAt": "2026-06-16T18:32:03.367Z",
+      "updatedAt": "2026-06-16T18:34:13.630Z",
+      "state": {
+        "ritualDone": false,
+        "rows": [
+          {
+            "id": "deputy",
+            "name": "Заместитель",
+            "tag": "Сортировка и рутина",
+            "desc": "Сюда падает хаос. Заместитель разбирает поток и отсекает мусор.",
+            "sub": "",
+            "color": "#f0effa"
+          },
+          {
+            "id": "director",
+            "name": "Руководитель",
+            "tag": "Стратегия и проекты",
+            "desc": "Личная зона фокуса. Только задачи, требующие контроля.",
+            "sub": "",
+            "color": "#fff5e5"
+          },
+          {
+            "id": "team",
+            "name": "Команда",
+            "tag": "Делегировано",
+            "desc": "Задачи, переданные остальной команде.",
+            "sub": "",
+            "color": "#eaf5ef"
+          }
+        ],
+        "cols": [
+          {
+            "id": "inbox",
+            "name": "Входящие",
+            "tag": "",
+            "desc": "",
+            "sub": "Общая корзина",
+            "color": "#ffffff"
+          },
+          {
+            "id": "analysis",
+            "name": "Анализ / Приоритет",
+            "tag": "",
+            "desc": "",
+            "sub": "Летучка с замом",
+            "color": "#ffffff"
+          },
+          {
+            "id": "progress",
+            "name": "В работе",
+            "tag": "",
+            "desc": "",
+            "sub": "Делается сейчас",
+            "color": "#ffffff"
+          },
+          {
+            "id": "done",
+            "name": "Готово",
+            "tag": "",
+            "desc": "",
+            "sub": "Архив",
+            "color": "#ffffff"
+          }
+        ],
+        "cellLimits": {},
+        "stickers": [
+          {
+            "id": "st_x1oki82a",
+            "text": "Звонок от поставщика - счет не пришел",
+            "color": "gray",
+            "priority": "low",
+            "row": "deputy",
+            "col": "inbox",
+            "size": "s",
+            "avatar": "",
+            "isSubtask": false,
+            "parentId": "",
+            "items": []
+          },
+          {
+            "id": "st_37hvpzvr",
+            "text": "Запрос от HR: график отпусков",
+            "color": "gray",
+            "priority": "low",
+            "row": "deputy",
+            "col": "analysis",
+            "size": "s",
+            "avatar": "",
+            "isSubtask": false,
+            "parentId": "",
+            "items": []
+          },
+          {
+            "id": "st_el4gwrxq",
+            "text": "Клиент просит перенести встречу",
+            "color": "gray",
+            "priority": "normal",
+            "row": "deputy",
+            "col": "progress",
+            "size": "s",
+            "avatar": "",
+            "isSubtask": false,
+            "parentId": "",
+            "items": []
+          },
+          {
+            "id": "st_9jl5o6ao",
+            "text": "Проект \"Аврора\": не отвечает подрядчик 2 недели",
+            "color": "violet",
+            "priority": "high",
+            "row": "deputy",
+            "col": "analysis",
+            "size": "l",
+            "avatar": "",
+            "isSubtask": false,
+            "parentId": "",
+            "items": []
+          },
+          {
+            "id": "st_dfh306t9",
+            "text": "Согласовать макет рекламы",
+            "color": "#eceee8",
+            "priority": "normal",
+            "row": "director",
+            "col": "progress",
+            "size": "s",
+            "avatar": "Игорь",
+            "isSubtask": false,
+            "parentId": "",
+            "items": [
+              {
+                "id": "st_x8hpo4dg",
+                "text": "1",
+                "level": 0,
+                "isSubtask": false
+              },
+              {
+                "id": "st_48map9gp",
+                "text": "2",
+                "level": 2,
+                "isSubtask": true
+              },
+              {
+                "id": "st_ohfd7emp",
+                "text": "3",
+                "level": 1,
+                "isSubtask": true
+              },
+              {
+                "id": "st_3hq8j33w",
+                "text": "4",
+                "level": 0,
+                "isSubtask": false
+              },
+              {
+                "id": "st_3hq8j33w",
+                "text": "4",
+                "level": 0,
+                "isSubtask": false
+              },
+              {
+                "id": "st_3hq8j33w",
+                "text": "4",
+                "level": 0,
+                "isSubtask": false
+              }
+            ]
+          },
+          {
+            "id": "st_vshyqu1i",
+            "text": "Заявка на новый ноутбук",
+            "color": "gray",
+            "priority": "low",
+            "row": "deputy",
+            "col": "done",
+            "size": "s",
+            "avatar": "ПТ",
+            "isSubtask": false,
+            "parentId": "",
+            "items": []
+          },
+          {
+            "id": "st_vvuw4q05",
+            "text": "Ответить в чат поддержки",
+            "color": "gray",
+            "priority": "low",
+            "row": "director",
+            "col": "progress",
+            "size": "s",
+            "avatar": "",
+            "isSubtask": false,
+            "parentId": "",
+            "items": []
+          },
+          {
+            "id": "st_cu00zox5",
+            "text": "Проект \"Аврора\": разблокировать подрядчика",
+            "color": "#e9e1fb",
+            "priority": "high",
+            "row": "director",
+            "col": "progress",
+            "size": "l",
+            "avatar": "",
+            "isSubtask": false,
+            "parentId": "",
+            "items": [
+              {
+                "id": "st_xamjj929",
+                "text": "1",
+                "level": 0,
+                "isSubtask": false
+              },
+              {
+                "id": "st_f1nm6t9p",
+                "text": "2",
+                "level": 2,
+                "isSubtask": true
+              },
+              {
+                "id": "st_5fm73dfd",
+                "text": "3",
+                "level": 0,
+                "isSubtask": false
+              }
+            ]
+          },
+          {
+            "id": "st_5n3isd14",
+            "text": "Запуск нового продукта - флагман недели",
+            "color": "#ffe4df",
+            "priority": "critical",
+            "row": "director",
+            "col": "progress",
+            "size": "l",
+            "avatar": "",
+            "isSubtask": false,
+            "parentId": "",
+            "items": []
+          },
+          {
+            "id": "st_xu6e5bnf",
+            "text": "Встреча с инвестором в четверг",
+            "color": "red",
+            "priority": "high",
+            "row": "director",
+            "col": "progress",
+            "size": "m",
+            "avatar": "",
+            "isSubtask": false,
+            "parentId": "",
+            "items": []
+          },
+          {
+            "id": "st_m2dq0tpn",
+            "text": "Подготовить отчет по продажам",
+            "color": "gray",
+            "priority": "normal",
+            "row": "team",
+            "col": "progress",
+            "size": "s",
+            "avatar": "МК",
+            "isSubtask": false,
+            "parentId": "",
+            "items": []
+          },
+          {
+            "id": "st_z3p9pf1n",
+            "text": "Обновить сайт - раздел \"о нас\"",
+            "color": "gray",
+            "priority": "normal",
+            "row": "team",
+            "col": "progress",
+            "size": "s",
+            "avatar": "ОС",
+            "isSubtask": false,
+            "parentId": "",
+            "items": []
+          },
+          {
+            "id": "st_6r5u3qgy",
+            "text": "Тестирование новой CRM",
+            "color": "#eceee8",
+            "priority": "normal",
+            "row": "team",
+            "col": "analysis",
+            "size": "s",
+            "avatar": "АН",
+            "isSubtask": false,
+            "parentId": "",
+            "items": [
+              {
+                "id": "st_3xpb41js",
+                "text": "лалала",
+                "level": 0,
+                "isSubtask": false
+              },
+              {
+                "id": "st_f5gngkyo",
+                "text": "лаяла",
+                "level": 0,
+                "isSubtask": false
+              },
+              {
+                "id": "st_mcujvkkf",
+                "text": "лалла",
+                "level": 0,
+                "isSubtask": false
+              }
+            ]
+          },
+          {
+            "id": "st_dds55bnp",
+            "text": "лапала",
+            "color": "violet",
+            "priority": "high",
+            "row": "deputy",
+            "col": "done",
+            "size": "l",
+            "avatar": "",
+            "isSubtask": false,
+            "parentId": "",
+            "items": []
+          },
+          {
+            "id": "st_2kmr4kt7",
+            "text": "СРОЧНАЯ РАБОТА",
+            "color": "#b51a00",
+            "priority": "normal",
+            "row": "team",
+            "col": "inbox",
+            "size": "m",
+            "avatar": "ИГО",
+            "isSubtask": false,
+            "parentId": "",
+            "items": [
+              {
+                "id": "st_m9fdk0qq",
+                "text": "СРОЧНАЯ РАБОТА",
+                "level": 0,
+                "isSubtask": false
+              }
+            ]
+          }
+        ],
+        "frozen": []
+      }
+    },
+    {
+      "id": "board_y1bvesd4",
+      "name": "board3",
+      "createdAt": "2026-06-16T18:58:59.332Z",
+      "updatedAt": "2026-06-17T17:26:40.197Z",
+      "state": {
+        "ritualDone": false,
+        "rows": [
+          {
+            "id": "deputy",
+            "name": "Заместитель",
+            "tag": "Сортировка и рутина",
+            "desc": "Сюда падает хаос. Заместитель разбирает поток и отсекает мусор.",
+            "sub": "",
+            "color": "#f0effa"
+          },
+          {
+            "id": "director",
+            "name": "Руководитель",
+            "tag": "Стратегия и проекты",
+            "desc": "Личная зона фокуса. Только задачи, требующие контроля.",
+            "sub": "",
+            "color": "#fff5e5"
+          },
+          {
+            "id": "team",
+            "name": "Команда",
+            "tag": "Делегировано",
+            "desc": "Задачи, переданные остальной команде.",
+            "sub": "",
+            "color": "#eaf5ef"
+          },
+          {
+            "id": "row_uelhpvbn",
+            "name": "cnhjrf",
+            "tag": "Новая зона",
+            "desc": "",
+            "sub": "",
+            "color": "#eef6f1"
+          }
+        ],
+        "cols": [
+          {
+            "id": "inbox",
+            "name": "Входящие",
+            "tag": "",
+            "desc": "",
+            "sub": "Общая корзина",
+            "color": "#ffffff"
+          },
+          {
+            "id": "analysis",
+            "name": "Анализ / Приоритет",
+            "tag": "",
+            "desc": "",
+            "sub": "Летучка с замом",
+            "color": "#ffffff"
+          },
+          {
+            "id": "progress",
+            "name": "В работе",
+            "tag": "",
+            "desc": "",
+            "sub": "Делается сейчас",
+            "color": "#ffffff"
+          },
+          {
+            "id": "done",
+            "name": "Готово",
+            "tag": "",
+            "desc": "",
+            "sub": "Архив",
+            "color": "#ffffff"
+          },
+          {
+            "id": "col_n2ylh3h8",
+            "name": "stolb",
+            "tag": "",
+            "desc": "",
+            "sub": "",
+            "color": "#ffffff"
+          }
+        ],
+        "cellLimits": {},
+        "stickers": [
+          {
+            "id": "st_52f4o68d",
+            "text": "приди",
+            "color": "#eceee8",
+            "priority": "normal",
+            "row": "deputy",
+            "col": "progress",
+            "size": "m",
+            "avatar": "",
+            "isSubtask": false,
+            "parentId": "",
+            "items": []
+          }
+        ],
+        "frozen": []
+      }
+    }
+  ]
+}
